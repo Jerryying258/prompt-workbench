@@ -1,0 +1,17 @@
+﻿__pycache__/
+*.pyc
+api_config.json
+custom_chars.json
+wd14_config.json
+*.backup*.json
+*.log
+_*.txt
+icon.png
+docs/shots/
+python_path.txt
+polish_log.txt
+x.id
+out.txt
+*.lnk
+_test_out/
+in.txt

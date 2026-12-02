@@ -1,0 +1,6 @@
+{
+  "model_dir": "C:/ComfyUI/custom_nodes/comfyui-wd14-tagger/models",
+  "model": "wd-v1-4-moat-tagger-v2",
+  "threshold": 0.35,
+  "character_threshold": 0.85
+}
