@@ -4,6 +4,20 @@
 
 原项目的完整介绍、功能演示、安装教程、常见问题和更新记录，请前往[原作者仓库](https://github.com/Overstar66/prompt-workbench)查看。
 
+## 使用的模型
+
+| 类型 | 模型 | 用途 |
+|---|---|---|
+| 图片反推 | WD14 MoAT Tagger v2（`wd-v1-4-moat-tagger-v2`） | 识别图片中的角色、服装、场景与画风标签 |
+| 本地扩写（普通内容） | Qwen2.5 Abliterate 7B | 将简短描述扩写为完整画面与角色分镜 |
+| 本地扩写（NSFW） | Goonsai Qwen2.5 3B NSFW 100K | 处理成人向内容的扩写与润色 |
+| API 扩写 | DeepSeek Chat | 可选的高质量在线扩写与润色 |
+| 提示词适配 | MOSS-Image | 生成中文自然语言提示词 |
+| 提示词适配 | WAI / Illustrious | 生成 Danbooru 风格英文标签 |
+| 提示词适配 | Pony | 生成 `score_9` 质量体系提示词 |
+| 提示词适配 | Anima / Animagine XL | 生成带 `very_aesthetic`、`absurdres` 质量词的标签提示词 |
+| 提示词适配 | Krea2 | 生成适合 Qwen3VL 文本编码器的英文自然语言描述 |
+
 ## 新增功能
 
 - 整合 Prompt Forge 数据：加入 **970 条标签、590 个角色和 106 个画师标签**。
@@ -17,8 +31,10 @@
 - 将 Prompt Forge 标签归入原有的 `角色 / 外形 / 服装 / 动作 / 道具 / 场景 / 自定义` 分类，不再增加独立顶层分类。
 - 统一 Prompt Forge 标签的 NSFW 标记，使其跟随工作台原有的前后端开关。
 - API 扩写会携带命中的中文名、英文标签和分类信息，减少扩写内容偏离原意。
-- Anima 使用 `@画师名` 语法；Krea2 将画师描述为 `in the style of ...`；MOSS 输出中文自然语言并排除画师专用语法。
-- 优化 WD14 模型配置，可直接复用 ComfyUI 已下载的模型，不要求 ComfyUI 同时运行。
+- 本地扩写按内容切换模型：普通内容使用 Qwen2.5 7B；NSFW 内容优先使用 Goonsai 3B，失败或结果过短时回退到 7B。
+- Anima 使用 `@画师名` 语法；Krea2 将画师描述为 `in the style of ...`，并单独生成英文自然语言，不混入标签堆砌。
+- MOSS 输出中文自然语言并排除画师专用语法；Pony 保留 `score_9` 前缀；WAI 与 Animagine 使用各自的标签质量前缀。
+- 优化 WD14 模型配置，可直接复用 ComfyUI 已下载的模型，不要求 ComfyUI 同时运行；默认普通标签阈值为 `0.35`、角色标签阈值为 `0.85`。
 - 重写 Windows 安装和启动脚本，兼容 PowerShell 5.1、64 位 Python，并支持自动探测 Python 与 WD14 模型目录。
 - 将本机路径、API 配置和运行产物移出仓库，只保留通用示例与部署文档。
 
